@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kain Tayo — Modern Filipino Kitchen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-deep: #2d4a2d;
+      --green-mid: #4a7c59;
+      --green-light: #7aad86;
+      --green-pale: #d4e8d8;
+      --cream: #fdf6ec;
+      --warm-white: #fffdf8;
+      --terracotta: #c4612a;
+      --terracotta-light: #e8845a;
+      --sand: #e8d5b0;
+      --sand-dark: #c9b48a;
+      --brown: #6b4423;
+      --text-dark: #1e2e1e;
+      --text-mid: #4a5e48;
+      --text-light: #7a8f78;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 3.5rem;
+      background: rgba(253, 246, 236, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(74,124,89,0.12);
+      animation: slideDown 0.7s ease both;
+    }
+    @keyframes slideDown { from { opacity:0; transform:translateY(-16px); } to { opacity:1; transform:translateY(0); } }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem; font-weight: 700;
+      color: var(--green-deep); text-decoration: none;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.85rem; font-weight: 500;
+      color: var(--text-mid); text-decoration: none;
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--green-deep); }
+
+    .nav-order {
+      font-size: 0.82rem; font-weight: 500; padding: 0.65rem 1.5rem;
+      background: var(--terracotta); color: #fff; text-decoration: none;
+      border-radius: 40px; transition: all 0.25s;
+    }
+    .nav-order:hover { background: var(--terracotta-light); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--green-deep);
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding-top: 80px;
+    }
+
+    .hero-bg-pattern {
+      position: absolute; inset: 0; opacity: 0.06;
+      background-image:
+        radial-gradient(circle, #fff 1px, transparent 1px),
+        radial-gradient(circle, #fff 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+    }
+
+    .hero-blob {
+      position: absolute; right: -100px; top: 50%; transform: translateY(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(ellipse, rgba(122,173,134,0.25) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-blob2 {
+      position: absolute; left: -80px; bottom: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(ellipse, rgba(196,97,42,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 4rem;
+      max-width: 1200px; margin: 0 auto; padding: 4rem 3.5rem;
+    }
+
+    .hero-left { animation: fadeUp 0.9s 0.3s ease both; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 40px; padding: 0.4rem 1rem;
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em;
+      color: var(--green-pale); text-transform: uppercase;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 700; line-height: 1.05;
+      color: #fff; margin-bottom: 1.5rem;
+    }
+    .hero-title em { font-style: italic; color: var(--green-light); }
+
+    .hero-desc {
+      font-size: 1.05rem; font-weight: 300; line-height: 1.8;
+      color: rgba(255,255,255,0.65); max-width: 440px; margin-bottom: 2.5rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-solid {
+      font-size: 0.85rem; font-weight: 500; padding: 0.9rem 2rem;
+      background: var(--terracotta); color: #fff; text-decoration: none;
+      border-radius: 40px; transition: all 0.25s;
+    }
+    .btn-solid:hover { background: var(--terracotta-light); transform: translateY(-2px); }
+    .btn-ghost {
+      font-size: 0.85rem; font-weight: 500; padding: 0.9rem 2rem;
+      border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.85);
+      text-decoration: none; border-radius: 40px; transition: all 0.25s;
+    }
+    .btn-ghost:hover { border-color: #fff; color: #fff; }
+
+    .hero-right {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+      animation: fadeUp 0.9s 0.5s ease both;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px; padding: 1.5rem;
+      transition: background 0.3s;
+    }
+    .hero-card:hover { background: rgba(255,255,255,0.13); }
+    .hero-card.tall { grid-row: span 2; display: flex; flex-direction: column; justify-content: flex-end; }
+    .hero-card .emoji { font-size: 2.2rem; margin-bottom: 0.8rem; }
+    .hero-card h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.15rem;
+      color: #fff; margin-bottom: 0.4rem;
+    }
+    .hero-card p { font-size: 0.82rem; font-weight: 300; color: rgba(255,255,255,0.55); line-height: 1.6; }
+    .hero-card .tag {
+      display: inline-block; margin-top: 0.8rem;
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 0.3rem 0.8rem;
+      background: rgba(122,173,134,0.2); color: var(--green-light);
+      border-radius: 40px;
+    }
+
+    @keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+
+    /* ── SECTION SHARED ── */
+    .section-wrap { max-width: 1200px; margin: 0 auto; padding: 7rem 3.5rem; }
+
+    .pill-label {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--green-pale); color: var(--green-deep);
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 0.35rem 1rem; border-radius: 40px;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700; line-height: 1.15;
+      color: var(--text-dark);
+    }
+    .section-title em { font-style: italic; color: var(--green-mid); }
+
+    /* ── ABOUT ── */
+    #about { background: var(--warm-white); padding: 0; }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+
+    .about-visual { position: relative; }
+    .about-main-img {
+      width: 100%; aspect-ratio: 4/5; border-radius: 24px;
+      background: linear-gradient(145deg, #7aad86 0%, #4a7c59 50%, #2d4a2d 100%);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 6rem;
+    }
+    .about-float-card {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      background: var(--cream); border-radius: 16px;
+      padding: 1.2rem 1.5rem; box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      min-width: 160px;
+    }
+    .about-float-card .num {
+      font-family: 'Playfair Display', serif; font-size: 2.5rem;
+      font-weight: 700; color: var(--terracotta); line-height: 1;
+    }
+    .about-float-card .lbl {
+      font-size: 0.78rem; font-weight: 500; color: var(--text-light); margin-top: 0.3rem;
+    }
+
+    .about-text .section-title { margin-bottom: 1.2rem; }
+    .about-text p {
+      font-size: 0.97rem; font-weight: 300; line-height: 1.9;
+      color: var(--text-mid); margin-bottom: 1rem;
+    }
+    .about-text em { font-style: italic; color: var(--green-mid); }
+
+    .about-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.8rem; }
+    .about-tag {
+      font-size: 0.8rem; font-weight: 500; padding: 0.45rem 1.1rem;
+      border: 1.5px solid var(--green-pale); border-radius: 40px;
+      color: var(--green-deep); background: var(--green-pale);
+    }
+
+    /* ── MENU ── */
+    #menu { background: var(--cream); padding: 0; }
+
+    .menu-top {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3rem;
+    }
+    .menu-tabs { display: flex; gap: 0.4rem; }
+    .tab {
+      font-size: 0.8rem; font-weight: 500; padding: 0.55rem 1.3rem;
+      border-radius: 40px; border: 1.5px solid var(--green-pale);
+      color: var(--text-light); background: none; cursor: pointer; transition: all 0.25s;
+    }
+    .tab.active, .tab:hover {
+      background: var(--green-deep); color: #fff; border-color: var(--green-deep);
+    }
+
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+
+    .menu-card {
+      background: var(--warm-white); border-radius: 20px;
+      overflow: hidden; transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .menu-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(45,74,45,0.12); }
+
+    .menu-card-img {
+      height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem;
+    }
+    .menu-card-img.green { background: linear-gradient(135deg, #d4e8d8, #7aad86); }
+    .menu-card-img.terracotta { background: linear-gradient(135deg, #f5d5c0, #e8845a); }
+    .menu-card-img.sand { background: linear-gradient(135deg, #f0e8d5, #c9b48a); }
+    .menu-card-img.brown { background: linear-gradient(135deg, #e8d5bc, #a0724a); }
+    .menu-card-img.teal { background: linear-gradient(135deg, #c8e8e0, #5aad9c); }
+    .menu-card-img.yellow { background: linear-gradient(135deg, #f5eed8, #d4a828); }
+
+    .menu-card-body { padding: 1.3rem 1.5rem 1.5rem; }
+    .menu-card-cat {
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.5rem;
+    }
+    .menu-card-name {
+      font-family: 'Playfair Display', serif; font-size: 1.2rem;
+      font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem;
+    }
+    .menu-card-desc {
+      font-size: 0.83rem; font-weight: 300; line-height: 1.7; color: var(--text-light);
+    }
+    .menu-card-footer {
+      display: flex; justify-content: space-between; align-items: center; margin-top: 1.2rem;
+    }
+    .menu-card-price {
+      font-family: 'Playfair Display', serif; font-size: 1.25rem;
+      font-weight: 700; color: var(--green-deep);
+    }
+    .menu-card-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--terracotta); color: #fff; border: none;
+      font-size: 1.2rem; cursor: pointer; transition: all 0.25s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .menu-card-btn:hover { background: var(--terracotta-light); transform: scale(1.1); }
+
+    /* ── SPECIALS BANNER ── */
+    #specials { background: var(--terracotta); padding: 5rem 3.5rem; }
+    .specials-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 3rem;
+    }
+    .specials-text h2 {
+      font-family: 'Playfair Display', serif; font-size: 2.4rem;
+      font-weight: 700; color: #fff; margin-bottom: 0.7rem;
+    }
+    .specials-text p { font-size: 1rem; font-weight: 300; color: rgba(255,255,255,0.75); max-width: 400px; }
+    .specials-cards { display: flex; gap: 1rem; flex-shrink: 0; }
+    .special-pill {
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 16px; padding: 1.2rem 1.5rem; text-align: center; min-width: 130px;
+    }
+    .special-pill .day { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.65); margin-bottom: 0.3rem; }
+    .special-pill .dish { font-family: 'Playfair Display', serif; font-size: 1rem; color: #fff; font-weight: 700; }
+    .special-pill .disc { font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-top: 0.25rem; }
+
+    /* ── VIBE ── */
+    #vibe { background: var(--green-pale); padding: 0; }
+    .vibe-grid {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: center;
+    }
+    .vibe-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .vibe-card {
+      background: var(--warm-white); border-radius: 16px;
+      padding: 1.5rem; transition: transform 0.25s;
+    }
+    .vibe-card:hover { transform: translateY(-4px); }
+    .vibe-card .icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+    .vibe-card h4 { font-size: 0.95rem; font-weight: 500; color: var(--text-dark); margin-bottom: 0.4rem; }
+    .vibe-card p { font-size: 0.8rem; font-weight: 300; color: var(--text-light); line-height: 1.6; }
+    .vibe-card.accent { background: var(--green-deep); }
+    .vibe-card.accent h4, .vibe-card.accent p { color: rgba(255,255,255,0.85); }
+
+    .vibe-text .section-title { margin-bottom: 1.2rem; }
+    .vibe-text p { font-size: 0.97rem; font-weight: 300; line-height: 1.9; color: var(--text-mid); margin-bottom: 1.2rem; }
+    .vibe-hours { margin-top: 2rem; }
+    .vibe-hours h4 { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green-deep); margin-bottom: 0.8rem; }
+    .hours-row { display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid rgba(74,124,89,0.15); font-size: 0.88rem; }
+    .hours-row .day-name { font-weight: 500; color: var(--text-dark); }
+    .hours-row .time { color: var(--text-light); }
+
+    /* ── VISIT ── */
+    #visit { background: var(--warm-white); padding: 0; }
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+
+    .visit-map {
+      background: linear-gradient(135deg, var(--green-pale), var(--sand));
+      border-radius: 24px; aspect-ratio: 1/1;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 1rem;
+      position: relative; overflow: hidden;
+    }
+    .visit-map::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        45deg, transparent, transparent 20px,
+        rgba(74,124,89,0.04) 20px, rgba(74,124,89,0.04) 40px
+      );
+    }
+    .visit-map-icon { font-size: 5rem; position: relative; z-index: 1; }
+    .visit-map-label { font-size: 0.85rem; font-weight: 500; color: var(--green-deep); position: relative; z-index: 1; }
+
+    .visit-info h2 { margin-bottom: 2rem; }
+    .info-row {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1.2rem 0; border-bottom: 1px solid var(--green-pale);
+    }
+    .info-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--green-pale); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .info-row-text h4 { font-size: 0.85rem; font-weight: 500; color: var(--text-dark); margin-bottom: 0.3rem; }
+    .info-row-text p { font-size: 0.85rem; font-weight: 300; color: var(--text-light); line-height: 1.6; }
+    .info-row-text a { color: var(--green-mid); text-decoration: none; }
+
+    .reserve-cta {
+      margin-top: 2.5rem; background: var(--green-deep);
+      border-radius: 20px; padding: 2rem; color: #fff;
+    }
+    .reserve-cta h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 0.6rem; }
+    .reserve-cta p { font-size: 0.85rem; font-weight: 300; color: rgba(255,255,255,0.7); margin-bottom: 1.3rem; line-height: 1.6; }
+    .reserve-input-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .reserve-input {
+      flex: 1; min-width: 120px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px; padding: 0.75rem 1rem; color: #fff;
+      font-family: 'DM Sans', sans-serif; font-size: 0.85rem; outline: none;
+    }
+    .reserve-input::placeholder { color: rgba(255,255,255,0.4); }
+    .reserve-input:focus { border-color: var(--green-light); }
+    .reserve-btn {
+      background: var(--terracotta); color: #fff; border: none;
+      border-radius: 10px; padding: 0.75rem 1.4rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 500;
+      cursor: pointer; transition: all 0.25s; white-space: nowrap;
+    }
+    .reserve-btn:hover { background: var(--terracotta-light); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--green-deep); color: rgba(255,255,255,0.6);
+      padding: 4rem 3.5rem 2.5rem;
+    }
+    .footer-top {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 4rem;
+      padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-brand .nav-logo { color: #fff; margin-bottom: 1rem; display: block; }
+    .footer-brand p { font-size: 0.88rem; font-weight: 300; line-height: 1.8; max-width: 280px; }
+    .footer-socials { display: flex; gap: 0.7rem; margin-top: 1.5rem; }
+    .social-btn {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem; text-decoration: none; transition: all 0.25s;
+    }
+    .social-btn:hover { background: rgba(255,255,255,0.2); }
+
+    .footer-col h4 {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--green-light); margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.65rem; }
+    .footer-col a {
+      color: rgba(255,255,255,0.55); text-decoration: none;
+      font-size: 0.88rem; font-weight: 300; transition: color 0.25s;
+    }
+    .footer-col a:hover { color: #fff; }
+    .footer-col address { font-style: normal; font-size: 0.88rem; font-weight: 300; line-height: 1.9; }
+
+    .footer-bottom {
+      max-width: 1200px; margin: 2rem auto 0;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.78rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero-content { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+      .hero-right { display: none; }
+      .section-wrap { padding: 5rem 1.5rem; }
+      .about-grid, .vibe-grid, .visit-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-float-card { display: none; }
+      .menu-top { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+      .specials-inner { flex-direction: column; }
+      .footer-top { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+      #specials { padding: 4rem 1.5rem; }
+    }
+    @media (max-width: 600px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .vibe-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">🌿 Kain Tayo</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#vibe">Our Vibe</a></li>
+      <li><a href="#visit">Visit Us</a></li>
+    </ul>
+    <a href="#visit" class="nav-order">Reserve a Seat</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-blob"></div>
+    <div class="hero-blob2"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-badge">🇵🇭 Modern Filipino Kitchen</div>
+        <h1 class="hero-title">Come as you are,<br><em>eat well,</em><br>stay awhile.</h1>
+        <p class="hero-desc">A casual Filipino kitchen rooted in tradition, reimagined with heart. Made from local ingredients, cooked with love — for the neighbourhood and beyond.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn-solid">See Our Menu</a>
+          <a href="#visit" class="btn-ghost">Find Us</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card tall">
+          <div class="emoji">🍚</div>
+          <h3>Silog Bowls</h3>
+          <p>Our signature garlic rice bowls — a modern twist on the classic Filipino breakfast staple.</p>
+          <span class="tag">Bestseller</span>
+        </div>
+        <div class="hero-card">
+          <div class="emoji">🌿</div>
+          <h3>Farm Fresh</h3>
+          <p>Sourced from Benguet farms weekly.</p>
+        </div>
+        <div class="hero-card">
+          <div class="emoji">🥭</div>
+          <h3>Seasonal Flavours</h3>
+          <p>Rotating specials every week.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-wrap">
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-main-img">🍲</div>
+          <div class="about-float-card">
+            <div class="num">98%</div>
+            <div class="lbl">Local ingredients</div>
+          </div>
+        </div>
+        <div class="about-text">
+          <div class="pill-label">🌾 Our Story</div>
+          <h2 class="section-title">Food that feels like <em>home.</em></h2>
+          <p>Kain Tayo started as a weekend pop-up in a friend's backyard in Quezon City. What began as a love letter to Filipino flavours quickly grew into something bigger — a warm, no-frills kitchen where everyone is welcome.</p>
+          <p>We take the classics — adobo, sinigang, kare-kare — and give them a little glow-up without losing the soul. Every plate is a conversation between the past and the present.</p>
+          <p>Our name says it all: <em>Kain Tayo</em> means "Let's eat" — an invitation, not just a restaurant.</p>
+          <div class="about-tags">
+            <span class="about-tag">🌿 Local Produce</span>
+            <span class="about-tag">🏠 Homestyle Cooking</span>
+            <span class="about-tag">♻️ Zero Waste Kitchen</span>
+            <span class="about-tag">🤝 Community First</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="section-wrap">
+      <div class="menu-top">
+        <div>
+          <div class="pill-label">🍽️ What We Serve</div>
+          <h2 class="section-title">Made from <em>scratch,</em> daily.</h2>
+        </div>
+        <div class="menu-tabs">
+          <button class="tab active">Plates</button>
+          <button class="tab">Rice & Bowls</button>
+          <button class="tab">Drinks</button>
+        </div>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div class="menu-card-img terracotta">🍖</div>
+          <div class="menu-card-body">
+            <div class="menu-card-cat">Signature</div>
+            <div class="menu-card-name">Crispy Adobo Flakes</div>
+            <div class="menu-card-desc">Slow-braised pork belly, pan-fried until golden, served with pickled papaya and garlic aioli.</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">₱285</div>
+              <button class="menu-card-btn">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img teal">🍲</div>
+          <div class="menu-card-body">
+            <div class="menu-card-cat">Soups</div>
+            <div class="menu-card-name">Sinigang sa Miso</div>
+            <div class="menu-card-desc">Pork ribs in a tamarind-miso broth with fresh kangkong, eggplant, and tomato.</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">₱320</div>
+              <button class="menu-card-btn">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img green">🥬</div>
+          <div class="menu-card-body">
+            <div class="menu-card-cat">Vegetarian</div>
+            <div class="menu-card-name">Pinakbet Bowl</div>
+            <div class="menu-card-desc">Heritage vegetables in shrimp paste, topped with crispy tofu and a soft-boiled egg.</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">₱240</div>
+              <button class="menu-card-btn">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img sand">🥜</div>
+          <div class="menu-card-body">
+            <div class="menu-card-cat">Slow-Cooked</div>
+            <div class="menu-card-name">Kare-Kare Oxtail</div>
+            <div class="menu-card-desc">Slow-braised oxtail in a rich peanut sauce with banana blossom, served with bagoong.</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">₱420</div>
+              <button class="menu-card-btn">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img yellow">🐟</div>
+          <div class="menu-card-body">
+            <div class="menu-card-cat">From the Sea</div>
+            <div class="menu-card-name">Inihaw na Bangus</div>
+            <div class="menu-card-desc">Grilled milkfish stuffed with tomato, onion, and salted egg — served with steamed rice.</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">₱295</div>
+              <button class="menu-card-btn">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img brown">🍮</div>
+          <div class="menu-card-body">
+            <div class="menu-card-cat">Sweets</div>
+            <div class="menu-card-name">Leche Flan Brûlée</div>
+            <div class="menu-card-desc">Classic Filipino custard with a caramelised sugar crust, served with ube-coconut cream.</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">₱175</div>
+              <button class="menu-card-btn">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIALS BANNER -->
+  <section id="specials">
+    <div class="specials-inner">
+      <div class="specials-text">
+        <h2>Weekly Specials 🎉</h2>
+        <p>We rotate featured dishes every week using whatever's freshest from the market. Come back often — the menu always surprises.</p>
+      </div>
+      <div class="specials-cards">
+        <div class="special-pill">
+          <div class="day">Tuesday</div>
+          <div class="dish">Lechon Kawali</div>
+          <div class="disc">20% off</div>
+        </div>
+        <div class="special-pill">
+          <div class="day">Thursday</div>
+          <div class="dish">Bulalo Bowl</div>
+          <div class="disc">Free Soup Add-on</div>
+        </div>
+        <div class="special-pill">
+          <div class="day">Weekend</div>
+          <div class="dish">Boodle Fight</div>
+          <div class="disc">Group promo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIBE -->
+  <section id="vibe">
+    <div class="section-wrap">
+      <div class="vibe-grid">
+        <div class="vibe-cards">
+          <div class="vibe-card">
+            <div class="icon">🛖</div>
+            <h4>Cozy Interiors</h4>
+            <p>Rattan accents, warm lighting, and mismatched vintage chairs — feels like your lola's dining room.</p>
+          </div>
+          <div class="vibe-card accent">
+            <div class="icon">🎵</div>
+            <h4>Chill OPM Playlist</h4>
+            <p>From classic Eraserheads to today's Indie Pilipino sounds — always the right mood.</p>
+          </div>
+          <div class="vibe-card">
+            <div class="icon">☕</div>
+            <h4>Barako Coffee Bar</h4>
+            <p>Served all day. Our Benguet barako is smooth, bold, and pairs perfectly with anything on the menu.</p>
+          </div>
+          <div class="vibe-card">
+            <div class="icon">🐶</div>
+            <h4>Pet-Friendly Al Fresco</h4>
+            <p>Bring your furbabies to our outdoor area. Water bowls provided, pets always welcome.</p>
+          </div>
+        </div>
+        <div class="vibe-text">
+          <div class="pill-label">🏡 The Atmosphere</div>
+          <h2 class="section-title">A spot you'll want to <em>return to.</em></h2>
+          <p>Kain Tayo isn't just about the food — it's about the feeling. We've built a space that's genuinely relaxed, unpretentious, and full of warmth.</p>
+          <p>Whether you're dropping in solo for lunch, bringing the barkada for merienda, or celebrating a quiet milestone — we've got a table for you.</p>
+          <div class="vibe-hours">
+            <h4>Opening Hours</h4>
+            <div class="hours-row"><span class="day-name">Monday – Friday</span><span class="time">11:00 AM – 9:00 PM</span></div>
+            <div class="hours-row"><span class="day-name">Saturday</span><span class="time">10:00 AM – 10:00 PM</span></div>
+            <div class="hours-row"><span class="day-name">Sunday</span><span class="time">10:00 AM – 8:00 PM</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section id="visit">
+    <div class="section-wrap">
+      <div class="visit-grid">
+        <div class="visit-map">
+          <div class="visit-map-icon">📍</div>
+          <div class="visit-map-label">Cauayan City, Isabela</div>
+        </div>
+        <div class="visit-info">
+          <div class="pill-label">📍 Find Us</div>
+          <h2 class="section-title">Come over,<br>we're <em>expecting you.</em></h2>
+          <div class="info-row">
+            <div class="info-icon">🗺️</div>
+            <div class="info-row-text">
+              <h4>Address</h4>
+              <p>Minante 1<br>Cauayan City, Isabela 3305</p>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">📞</div>
+            <div class="info-row-text">
+              <h4>Phone & Reservations</h4>
+              <p><a href="tel:+639982742288">+639982742288</a> &nbsp;·&nbsp; <a href="tel:+639171234567">+63 917 123 4567</a></p>
+            </div>
+          </div> 
+          <div class="info-row">
+            <div class="info-icon">📧</div>
+            <div class="info-row-text">
+              <h4>Email</h4>
+              <p><a href="mailto:hello@kaintayo.ph">hello@kaintayo.ph</a></p>
+            </div>
+          </div>
+          <div class="reserve-cta">
+            <h3>Book a table 🍽️</h3>
+            <p>Drop your name and number and we'll confirm your reservation via call or Viber.</p>
+            <div class="reserve-input-row">
+              <input class="reserve-input" type="text" placeholder="Your name" />
+              <input class="reserve-input" type="tel" placeholder="Phone / Viber" />
+              <button class="reserve-btn">Book now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">🌿 Kain Tayo</a>
+        <p>A modern Filipino kitchen in the heart of Cauayan City. Come hungry, leave happy.</p>
+        <div class="footer-socials">
+          <a class="social-btn" href="#">📘</a>
+          <a class="social-btn" href="#">📸</a>
+          <a class="social-btn" href="#">🎵</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#menu">Our Menu</a></li>
+          <li><a href="#vibe">Atmosphere</a></li>
+          <li><a href="#visit">Visit & Reserve</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <address>
+          Minante 1<br>
+          Cauayan City <br>
+          Isabela 3305<br><br>
+          +639982742288<br>
+          hello@kaintayo.ph
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Kain Tayo. All rights reserved.</span>
+      <span>Made with 🤍 sa Pilipinas</span>
+    </div>
+  </footer>
+</body>
+</html>
